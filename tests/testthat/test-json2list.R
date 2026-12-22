@@ -34,8 +34,10 @@ test_that("unnestComponents works", {
                                      tibble(parent = "PE", child = "FE|B"),
                                      tibble(parent = "PE 1", child = c("FE|C", "FE|D"))))
 
-  template <- data.frame(variable = "FE", components = '{"By type": ["FE|A", "FE|B"], "By use": ["FE|C"]}')
+  # named component groups, as used in the IIASA common-definitions template
+  template <- data.frame(variable = "FE",
+                         components = '{"by fuel": ["FE|A", "FE|B"], "by sector": ["FE|C", "FE|D"]}')
   summations <- unnestComponents(template)
   expect_identical(summations, rbind(tibble(parent = "FE", child = c("FE|A", "FE|B")),
-                                     tibble(parent = "FE 1", child = "FE|C")))
+                                     tibble(parent = "FE 1", child = c("FE|C", "FE|D"))))
 })
